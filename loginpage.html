@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI Customer Login — Demo</title>
+  <style>
+    /* --- CSS --- */
+    :root {
+      --sbi-blue: #0b58a7;
+      --sbi-dark: #073b66;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9ff;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, var(--sbi-blue), var(--sbi-dark));
+      color: #fff;
+      padding: 1rem;
+      text-align: center;
+    }
+    .login-box {
+      max-width: 400px;
+      margin: 3rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.1);
+    }
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 1.2rem;
+      color: var(--sbi-blue);
+    }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: .6rem;
+      margin-top: .3rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 1.5rem;
+      width: 100%;
+      padding: .8rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--sbi-dark);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background .3s;
+    }
+    button:hover { background: var(--sbi-blue); }
+    .small {
+      margin-top: .8rem;
+      font-size: .85rem;
+      text-align: center;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: auto;
+      background: #06293f;
+      color: #cfe6ff;
+      text-align: center;
+      padding: 1rem;
+      font-size: .85rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SBI Demo Banking</h1>
+  </header>
+
+  <main>
+    <div class="login-box">
+      <h2>Customer Login</h2>
+      <form id="login-form">
+        <label for="user">User ID</label>
+        <input id="user" required>
+        <label for="pin">PIN</label>
+        <input id="pin" type="password" required minlength="4" maxlength="8">
+        <button type="submit">Login</button>
+      </form>
+      <p class="small">Demo only — credentials are not stored or sent.</p>
+    </div>
+  </main>
+
+  <footer>
+    © SBI Demo — For educational purposes only
+  </footer>
+
+  <script>
+    // --- JS ---
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const user = document.getElementById('user').value.trim();
+      const pin = document.getElementById('pin').value.trim();
+      if (!user || !pin) {
+        alert('Please enter User ID and PIN');
+        return;
+      }
+      // Demo action
+      alert(`Welcome, ${user}! This is a demo login — no data is sent.`);
+      // In real site: redirect to dashboard
+      // window.location.href = 'dashboard.html';
+    });
+  </script>
+</body>
+</html>

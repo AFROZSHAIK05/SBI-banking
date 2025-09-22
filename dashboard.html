@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI Customer Dashboard — Demo</title>
+  <style>
+    /* --- CSS --- */
+    :root {
+      --sbi-blue: #0b58a7;
+      --sbi-dark: #073b66;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9ff;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, var(--sbi-blue), var(--sbi-dark));
+      color: #fff;
+      padding: 1rem;
+    }
+    header .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header nav a {
+      color: #fff;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      flex: 1;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    h2 { color: var(--sbi-blue); margin-bottom: 1rem; }
+    .account-list {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .account {
+      flex: 1;
+      min-width: 280px;
+      background: #fff;
+      padding: 1.2rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    }
+    .account h4 {
+      color: var(--sbi-dark);
+      margin-bottom: .5rem;
+    }
+    .quick-actions {
+      margin-top: 2rem;
+    }
+    .quick-actions button {
+      margin-right: 1rem;
+      margin-bottom: .5rem;
+      padding: .6rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--sbi-blue);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background .3s;
+    }
+    .quick-actions button:hover {
+      background: var(--sbi-dark);
+    }
+    footer {
+      background: #06293f;
+      color: #cfe6ff;
+      text-align: center;
+      padding: 1rem;
+      font-size: .85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Welcome, Demo User</h1>
+      <nav>
+        <a href="statement.html">Bank Statement</a>
+        <a href="index.html">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>Dashboard Overview</h2>
+    <div class="account-list">
+      <div class="account">
+        <h4>Savings Account</h4>
+        <p>Account No: XXXX-XXXX-1234</p>
+        <p>Balance: ₹ 12,345.67</p>
+      </div>
+      <div class="account">
+        <h4>Fixed Deposit</h4>
+        <p>Maturity: 2026-06-01</p>
+        <p>Value: ₹ 50,000.00</p>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <h2>Quick Actions</h2>
+      <button onclick="transferFunds()">Transfer Funds</button>
+      <button onclick="payBill()">Pay Bills</button>
+      <button onclick="viewStatement()">View Statement</button>
+    </div>
+  </main>
+
+  <footer>
+    © SBI Demo Dashboard — For educational purposes only
+  </footer>
+
+  <script>
+    // --- JS ---
+    function transferFunds() {
+      alert('Demo: Fund transfer feature is not available.');
+    }
+    function payBill() {
+      alert('Demo: Bill payment feature is not available.');
+    }
+    function viewStatement() {
+      window.location.href = 'statement.html'; // link to statement page
+    }
+  </script>
+</body>
+</html>

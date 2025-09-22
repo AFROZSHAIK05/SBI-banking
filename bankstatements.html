@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SBI Bank Statement — Demo</title>
+  <style>
+    /* --- CSS --- */
+    :root {
+      --sbi-blue: #0b58a7;
+      --sbi-dark: #073b66;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9ff;
+      color: #111;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, var(--sbi-blue), var(--sbi-dark));
+      color: #fff;
+      padding: 1rem;
+    }
+    header .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    header nav a {
+      color: #fff;
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      flex: 1;
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+    h2 { color: var(--sbi-blue); margin-bottom: 1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: .8rem;
+      text-align: center;
+    }
+    th {
+      background: var(--sbi-blue);
+      color: #fff;
+    }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .filters {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+    }
+    .filters input, .filters button {
+      padding: .5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .filters button {
+      background: var(--sbi-blue);
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .filters button:hover {
+      background: var(--sbi-dark);
+    }
+    footer {
+      background: #06293f;
+      color: #cfe6ff;
+      text-align: center;
+      padding: 1rem;
+      font-size: .85rem;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Bank Statement</h1>
+      <nav>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="index.html">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>Recent Transactions</h2>
+
+    <div class="filters">
+      <input type="date" id="from-date">
+      <input type="date" id="to-date">
+      <button onclick="filterTransactions()">Filter</button>
+    </div>
+
+    <table id="statement-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Debit</th>
+          <th>Credit</th>
+          <th>Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>2025-09-20</td><td>ATM Withdrawal</td><td>₹ 1,000</td><td>—</td><td>₹ 11,345.67</td></tr>
+        <tr><td>2025-09-15</td><td>Salary Credit</td><td>—</td><td>₹ 20,000</td><td>₹ 12,345.67</td></tr>
+        <tr><td>2025-09-10</td><td>Bill Payment</td><td>₹ 500</td><td>—</td><td>₹ -7,654.33</td></tr>\n        <tr><td>2025-09-01</td><td>UPI Transfer</td><td>₹ 2,000</td><td>—</td><td>₹ -7,154.33</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    © SBI Demo Statement — For educational purposes only
+  </footer>
+
+  <script>
+    // --- JS ---
+    function filterTransactions() {
+      const from = document.getElementById('from-date').value;
+      const to = document.getElementById('to-date').value;
+      const rows = document.querySelectorAll('#statement-table tbody tr');
+      rows.forEach(row => {
+        const date = row.cells[0].textContent;
+        if (from && date < from) {
+          row.style.display = 'none';
+        } else if (to && date > to) {
+          row.style.display = 'none';
+        } else {
+          row.style.display = '';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
